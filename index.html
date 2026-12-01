@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sayı Hafızası Testi</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -20,11 +20,18 @@ body {
     text-align: center;
 }
 
-.container { width: 100%; padding: 20px; }
+.container {
+    width: 100%;
+    padding: 20px;
+}
 
 #number {
     font-size: clamp(80px, 20vw, 180px);
     font-weight: bold;
+}
+
+#number.final {
+    color: red;
 }
 
 #countdown {
@@ -49,7 +56,9 @@ button {
     cursor: pointer;
 }
 
-#startButton { display: inline-block; }
+#startButton {
+    display: inline-block;
+}
 
 #progress {
     margin-top: 20px;
@@ -62,6 +71,7 @@ button {
 <body>
 
 <div class="container">
+
     <div id="status">Sayı Hafızası Testi</div>
     <div id="number"></div>
     <div id="countdown"></div>
@@ -69,19 +79,21 @@ button {
 
     <button id="startButton" onclick="startTest()">Teste Başla</button>
     <button id="nextButton" onclick="nextSet()">Sonraki Sete Geç</button>
+
 </div>
 
 <script>
+
 const sets = [
- ["4","9","1","6","3","7"],
- ["9","4","8","2","7","5","3"],
- ["5","1","8","4","9","2","7","3"],
- ["94","58","74"],
- ["36","97","51","48"],
- ["519","738"]
+    ["4","9","1","6","3","7"],
+    ["9","4","8","2","7","5","3"],
+    ["5","1","8","4","9","2","7","3"],
+    ["94","58","74","61","38"],
+    ["36","97","51","48","29","85"],
+    ["519","738","194","486","251"]
 ];
 
-// Her setin sonunda gösterilecek sayılar
+// Her setin sonunda gösterilecek kırmızı sayılar
 const finalNumbers = ["42", "33", "95", "83", "19", "57"];
 
 let currentSet = 0;
@@ -102,7 +114,10 @@ function startTest() {
 
 function showSet() {
     currentNumber = 0;
+
     numberElement.textContent = "";
+    numberElement.classList.remove("final");
+
     countdownElement.textContent = "";
     nextButton.style.display = "none";
 
@@ -113,14 +128,17 @@ function showSet() {
 }
 
 function showNumber() {
+
     if (currentNumber >= sets[currentSet].length) {
         showFinalNumber();
         return;
     }
 
+    numberElement.classList.remove("final");
     numberElement.textContent = sets[currentSet][currentNumber];
 
     setTimeout(() => {
+
         numberElement.textContent = "";
         currentNumber++;
 
@@ -129,17 +147,22 @@ function showNumber() {
     }, 1500);
 }
 
-// Set sonunda özel sayıyı 9 saniye göster
+// Set sonunda özel sayıyı 9 saniye kırmızı göster
 function showFinalNumber() {
+
     numberElement.textContent = finalNumbers[currentSet];
+    numberElement.classList.add("final");
 
     statusElement.textContent = "";
     countdownElement.textContent = "";
     progressElement.textContent = "";
+
     nextButton.style.display = "none";
 
     setTimeout(() => {
+
         numberElement.textContent = "";
+        numberElement.classList.remove("final");
 
         statusElement.textContent = (currentSet + 1) + ". SET TAMAMLANDI";
         progressElement.textContent = "Sonraki aşamaya geçebilirsiniz.";
@@ -154,25 +177,27 @@ function showFinalNumber() {
 }
 
 function nextSet() {
+
     if (currentSet < sets.length - 1) {
+
         currentSet++;
-        nextSetButtonReset();
+        nextButton.textContent = "Sonraki Sete Geç";
         showSet();
 
     } else {
+
         numberElement.textContent = "";
+        numberElement.classList.remove("final");
+
         countdownElement.textContent = "";
         statusElement.textContent = "TEST TAMAMLANDI";
         progressElement.textContent = "6 set tamamlandı.";
+
         nextButton.style.display = "none";
     }
 }
 
-function nextSetButtonReset() {
-    nextButton.textContent = "Sonraki Sete Geç";
-}
 </script>
 
 </body>
 </html>
-
